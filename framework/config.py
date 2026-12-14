@@ -1,0 +1,40 @@
+"""Typed framework configuration loaded from environment variables."""
+
+from __future__ import annotations
+
+from functools import lru_cache
+
+from pydantic import SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    """Framework settings. Override any value via QA_* environment variables."""
+
+    model_config = SettingsConfigDict(
+        env_prefix="QA_",
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    stripe_secret_key: SecretStr = SecretStr("sk_test_replace_me")
+    stripe_api_url: str = "https://api.stripe.com/v1"
+    ui_base_url: str = "https://www.saucedemo.com"
+
+    postgres_host: str = "localhost"
+    postgres_port: int = 5432
+    postgres_db: str = "qa_db"
+    postgres_user: str = "qa_user"
+    postgres_password: SecretStr = SecretStr("qa_password")
+
+    rabbitmq_host: str = "localhost"
+    rabbitmq_port: int = 5672
+    rabbitmq_user: str = "guest"
+    rabbitmq_password: SecretStr = SecretStr("guest")
+
+
+@lru_cache(maxsize=1)
+def get_settings() -> Settings:
+    """Return a cached settings instance."""
+    return Settings()
