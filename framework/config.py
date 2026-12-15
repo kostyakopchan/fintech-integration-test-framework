@@ -21,8 +21,13 @@ class Settings(BaseSettings):
     stripe_secret_key: SecretStr = SecretStr("sk_test_replace_me")
     stripe_api_url: str = "https://api.stripe.com/v1"
     api_timeout_s: float = 10.0
-    ui_base_url: str = "https://www.saucedemo.com"
     sut_base_url: str = "http://localhost:8080"
+
+    ui_base_url: str = "https://www.saucedemo.com"
+    ui_headless: bool = True
+    ui_timeout_ms: int = 10_000
+    ui_username: str = "standard_user"
+    ui_password: SecretStr = SecretStr("secret_sauce")
 
     postgres_host: str = "localhost"
     postgres_port: int = 5432
