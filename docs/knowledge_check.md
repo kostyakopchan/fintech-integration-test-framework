@@ -34,3 +34,8 @@
 18. [pending defense] Почему thread_safe.Connection, а не BlockingConnection: IOLoop, heartbeat, потоки?
 19. [pending defense] Почему неоднородный dict-литерал требует явной аннотации типа?
 20. [pending defense] Чем deprecation отличается от breakage и почему мы подавили warning явно, а не мигрировали на API из docs latest?
+
+## Task 7
+21. [pending defense] Почему инфраструктура в CI поднимается через docker compose, а не через services-контейнеры GitHub Actions?
+22. [pending defense] Зачем `if: always()` у Allure-шагов и teardown?
+23. [pending defense] Зачем `concurrency` с `cancel-in-progress` и что он экономит?
