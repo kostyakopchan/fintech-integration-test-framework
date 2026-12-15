@@ -131,3 +131,11 @@ docs/knowledge_check.md    # mentoring register: design-defense questions
 - Bounded `wait_for` polling instead of `time.sleep`: deadlines, not guesses
 - BlockingConnection + `process_data_events` loop on pinned pika 1.5.1: heartbeats handled, deprecation acknowledged and suppressed explicitly, migration deferred consciously
 - SUT excluded from project linters: provided code is not framework code
+
+## Author
+
+**Konstantin Kopchan**
+
+- GitHub: [@kostyakopchan](https://github.com/kostyakopchan)
+- LinkedIn: [Konstantin Kopchan](https://www.linkedin.com/in/konstantin-kopchan/)
+- Telegram: @k_kopchan
