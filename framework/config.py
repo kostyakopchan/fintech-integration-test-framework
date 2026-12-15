@@ -20,6 +20,7 @@ class Settings(BaseSettings):
 
     stripe_secret_key: SecretStr = SecretStr("sk_test_replace_me")
     stripe_api_url: str = "https://api.stripe.com/v1"
+    api_timeout_s: float = 10.0
     ui_base_url: str = "https://www.saucedemo.com"
     sut_base_url: str = "http://localhost:8080"
 
