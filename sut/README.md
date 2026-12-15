@@ -56,3 +56,16 @@ def main() -> None:
 if __name__ == "__main__":
     main()
 ```
+
+## Поведение заглушки (версия для задачи 2)
+
+- POST /stripe/webhook: пишет событие в таблицу `payments`
+  (event_id UNIQUE, event_type, payload JSONB, created_at),
+  публикует то же событие в durable-очередь `payment_events`
+  (delivery_mode=2). Повторный event_id не дублирует строку (ON CONFLICT DO NOTHING).
+- GET /health: liveness-проба.
+- Таблица создается при старте (CREATE TABLE IF NOT EXISTS).
+
+## Переменные окружения SUT
+
+PORT, POSTGRES_HOST/PORT/DB/USER/PASSWORD, RABBITMQ_HOST/PORT/USER/PASSWORD, QUEUE_NAME.

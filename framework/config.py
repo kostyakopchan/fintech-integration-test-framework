@@ -21,6 +21,7 @@ class Settings(BaseSettings):
     stripe_secret_key: SecretStr = SecretStr("sk_test_replace_me")
     stripe_api_url: str = "https://api.stripe.com/v1"
     ui_base_url: str = "https://www.saucedemo.com"
+    sut_base_url: str = "http://localhost:8080"
 
     postgres_host: str = "localhost"
     postgres_port: int = 5432
@@ -30,8 +31,8 @@ class Settings(BaseSettings):
 
     rabbitmq_host: str = "localhost"
     rabbitmq_port: int = 5672
-    rabbitmq_user: str = "guest"
-    rabbitmq_password: SecretStr = SecretStr("guest")
+    rabbitmq_user: str = "qa_user"
+    rabbitmq_password: SecretStr = SecretStr("qa_password")
 
 
 @lru_cache(maxsize=1)

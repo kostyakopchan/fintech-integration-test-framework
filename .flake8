@@ -9,4 +9,5 @@ exclude =
     .venv,
     venv,
     allure-results,
-    reports
+    reports,
+    sut
