@@ -33,4 +33,4 @@
 17. [pending defense] Почему негативный тест использует ограниченный timeout, а не sleep?
 18. [pending defense] Почему thread_safe.Connection, а не BlockingConnection: IOLoop, heartbeat, потоки?
 19. [pending defense] Почему неоднородный dict-литерал требует явной аннотации типа?
-18. [pending defense] Чем deprecation отличается от breakage и почему мы подавили warning явно, а не мигрировали на API из docs latest?
+20. [pending defense] Чем deprecation отличается от breakage и почему мы подавили warning явно, а не мигрировали на API из docs latest?

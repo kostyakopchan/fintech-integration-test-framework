@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-and-tests:
+    runs-on: ubuntu-latest
+    env:
+      QA_STRIPE_SECRET_KEY: ${{ secrets.QA_STRIPE_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Poetry
+        run: pipx install poetry
+
+      - name: Install dependencies
+        run: poetry install
+
+      - name: Start infrastructure and SUT
+        run: docker compose up -d --build
+
+      - name: Wait for healthy services
+        run: |
+          timeout 180 bash -c '
+            until [ "$(docker compose ps | grep -c healthy)" -ge 3 ]; do
+              sleep 3
+            done
+          '
+          docker compose ps
+
+      - name: Install Playwright browsers
+        run: poetry run playwright install --with-deps chromium
+
+      - name: Lint and type checks
+        run: |
+          poetry run black --check .
+          poetry run flake8 .
+          poetry run mypy .
+
+      - name: Run tests
+        run: poetry run pytest -q --alluredir=allure-results
+
+      - name: Upload Allure results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results
+          path: allure-results
+          retention-days: 14
+
+      - name: Publish Allure report
+        if: always()
+        uses: simple-elf/allure-report-action@master
+        with:
+          allure_results: allure-results
+          allure_history: allure-history
+          gh_pages: gh-pages
+
+      - name: Tear down infrastructure
+        if: always()
+        run: docker compose down -v
