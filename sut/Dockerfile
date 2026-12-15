@@ -9,7 +9,7 @@ COPY app.py .
 
 EXPOSE 8080
 
-HEALTHCHECK --interval=5s --timeout=3s --retries=10 \
+HEALTHCHECK --interval=5s --timeout=3s --retries=15 --start-period=20s \
     CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=2)"
 
 CMD ["python", "app.py"]
