@@ -29,8 +29,16 @@ class StripeClient:
         self._session = requests.Session()
         self._session.headers.update({"Authorization": f"Bearer {settings.stripe_secret_key.get_secret_value()}"})
 
-    def _request(self, method: str, path: str, data: dict[str, Any] | None = None) -> dict[str, Any]:
-        response = self._session.request(method, f"{self._base_url}{path}", data=data, timeout=self._timeout)
+    def _request(
+        self,
+        method: str,
+        path: str,
+        data: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        response = self._session.request(
+            method, f"{self._base_url}{path}", data=data, params=params, timeout=self._timeout
+        )
         payload: dict[str, Any] = response.json()
         if response.status_code >= 400:
             raise StripeAPIError(response.status_code, payload)
@@ -60,6 +68,10 @@ class StripeClient:
     def retrieve_event(self, event_id: str) -> StripeEvent:
         payload = self._request("GET", f"/events/{event_id}")
         return StripeEvent.model_validate(payload)
+
+    def list_events(self, event_type: str, limit: int = 20) -> list[StripeEvent]:
+        payload = self._request("GET", "/events", params={"type": event_type, "limit": limit})
+        return [StripeEvent.model_validate(item) for item in payload["data"]]
 
     def close(self) -> None:
         self._session.close()

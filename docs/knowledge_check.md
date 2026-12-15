@@ -1,0 +1,22 @@
+# Knowledge check register
+
+Контрольные вопросы ментора по проекту. Ответы заполняются на защите проекта
+(после задачи 8). Статусы: answered / pending.
+
+## Task 1
+1. [answered] Зачем `get_settings()` обернут в `lru_cache`?
+2. [answered] Зачем для паролей и ключей `SecretStr`, а не `str`?
+
+## Task 2
+3. [answered, confirm on defense] Почему `guest/guest` не работает с хоста через опубликованный порт 5672?
+4. [answered, confirm on defense] Зачем `depends_on` с `condition: service_healthy`?
+
+## Task 3
+5. [pending defense] Почему `amount=1000` — это 10.00 USD?
+6. [pending defense] Почему таймаут per-request из конфига, а не константа и не `sleep`?
+7. [pending defense] Почему `extra="allow"`, а не `"forbid"`: выигрыш и потеря?
+
+## Task 4
+8. [pending defense] Зачем очистка таблицы и до, и после теста?
+9. [pending defense] Почему `TRUNCATE ... RESTART IDENTITY`, а не `DELETE FROM payments`?
+10. [pending defense] Почему `pg_connection` function-scoped, а `stripe_client` session-scoped?
