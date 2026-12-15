@@ -39,7 +39,7 @@ jobs:
         run: |
           if ! timeout 300 bash -c 'until [ "$(docker compose ps | grep -c healthy)" -ge 3 ]; do sleep 5; done'; then
             echo "::error::Services did not become healthy within 300s"
-            docker compose ps
+            docker compose ps -a
             docker compose logs --tail=100
             exit 1
           fi
