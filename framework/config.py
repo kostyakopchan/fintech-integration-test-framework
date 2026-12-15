@@ -40,6 +40,9 @@ class Settings(BaseSettings):
     rabbitmq_user: str = "qa_user"
     rabbitmq_password: SecretStr = SecretStr("qa_password")
 
+    mq_queue_name: str = "payment_events"
+    mq_consume_timeout_s: float = 10.0
+
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:

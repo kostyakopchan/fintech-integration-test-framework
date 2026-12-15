@@ -4,7 +4,9 @@ from __future__ import annotations
 
 from collections.abc import Iterator
 
+import psycopg2
 import pytest
+from psycopg2.extensions import connection as PgConnection
 
 from framework.api.stripe_client import StripeClient
 from framework.config import get_settings
@@ -28,3 +30,17 @@ def sut_client() -> Iterator[SutClient]:
     client = SutClient(get_settings())
     yield client
     client.close()
+
+
+@pytest.fixture()
+def pg_connection() -> Iterator[PgConnection]:
+    settings = get_settings()
+    conn = psycopg2.connect(
+        host=settings.postgres_host,
+        port=settings.postgres_port,
+        dbname=settings.postgres_db,
+        user=settings.postgres_user,
+        password=settings.postgres_password.get_secret_value(),
+    )
+    yield conn
+    conn.close()
