@@ -20,3 +20,8 @@
 8. [pending defense] Зачем очистка таблицы и до, и после теста?
 9. [pending defense] Почему `TRUNCATE ... RESTART IDENTITY`, а не `DELETE FROM payments`?
 10. [pending defense] Почему `pg_connection` function-scoped, а `stripe_client` session-scoped?
+
+## Task 5
+11. [pending defense] Зачем Page Object Model и что в страницах хранить нельзя?
+12. [pending defense] Почему локаторы по data-test, а не CSS-классы/XPath?
+13. [pending defense] Почему browser session-scoped, а context/page function-scoped?
