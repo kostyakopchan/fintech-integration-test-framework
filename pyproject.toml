@@ -47,5 +47,5 @@ plugins = ["pydantic.mypy"]
 exclude = ["^sut/"]
 
 [[tool.mypy.overrides]]
-module = ["pika.*", "psycopg2.*", "allure_pytest.*"]
+module = ["psycopg2.*", "allure_pytest.*"]
 ignore_missing_imports = true

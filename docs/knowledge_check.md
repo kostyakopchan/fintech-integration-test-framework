@@ -25,3 +25,12 @@
 11. [pending defense] Зачем Page Object Model и что в страницах хранить нельзя?
 12. [pending defense] Почему локаторы по data-test, а не CSS-классы/XPath?
 13. [pending defense] Почему browser session-scoped, а context/page function-scoped?
+14. [pending defense] Почему клик в Playwright не гарантирует коммит навигации и где живет ожидание перехода?
+
+## Task 6
+15. [pending defense] Почему консьюмер обрабатывает heartbeat через process_data_events, а стаб не мог?
+16. [pending defense] Почему ack отправляется после парсинга/валидации, а не до?
+17. [pending defense] Почему негативный тест использует ограниченный timeout, а не sleep?
+18. [pending defense] Почему thread_safe.Connection, а не BlockingConnection: IOLoop, heartbeat, потоки?
+19. [pending defense] Почему неоднородный dict-литерал требует явной аннотации типа?
+18. [pending defense] Чем deprecation отличается от breakage и почему мы подавили warning явно, а не мигрировали на API из docs latest?
